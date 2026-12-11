@@ -40,9 +40,28 @@ Em vez de depender de controle centralizado com *polling* contínuo, a planta é
 
 * **Armazenamento Descentralizado de Estado:** Cada peça carrega consigo um vetor de marcação de 5 posições $M \in \mathbb{Z}^5$ gravado diretamente na memória da sua TAG NFC.
 * **Marcação Inicial ($P_0$):** Ao inserir uma nova peça na esteira, o `CLPIoT 1` inicializa sua TAG com o vetor:
-  $$P_0 = egin{bmatrix} 1 & 0 & 0 & 0 & 0 \end{bmatrix}$$
+
+```math
+P_0 = egin{bmatrix} 1 & 0 & 0 & 0 & 0 \end{bmatrix}
+```
+
 * **Matriz de Incidência ($A$):** As transições $T_1 \dots T_4$ representam o encaminhamento da peça para o Cilindro A, Cilindro B, Cilindro C ou Rampa de Rejeição:
-  $$A = egin{bmatrix} -1 & 1 & 0 & 0 & 0 \ -1 & 0 & 1 & 0 & 0 \ -1 & 0 & 0 & 1 & 0 \ -1 & 0 & 0 & 0 & 1 \end{bmatrix} egin{array}{l} \leftarrow T_1	ext{ (Cilindro A / CLPIoT 2)} \ \leftarrow T_2	ext{ (Cilindro B / CLPIoT 3)} \ \leftarrow T_3	ext{ (Cilindro C / CLPIoT 4)} \ \leftarrow T_4	ext{ (Rejeição / CLPIoT 1)} \end{array}$$
+
+```math
+A = egin{bmatrix}
+-1 & 1 & 0 & 0 & 0 \
+-1 & 0 & 1 & 0 & 0 \
+-1 & 0 & 0 & 1 & 0 \
+-1 & 0 & 0 & 0 & 1
+\end{bmatrix}
+egin{array}{l}
+\leftarrow T_1	ext{ (Cilindro A / CLPIoT 2)} \
+\leftarrow T_2	ext{ (Cilindro B / CLPIoT 3)} \
+\leftarrow T_3	ext{ (Cilindro C / CLPIoT 4)} \
+\leftarrow T_4	ext{ (Rejeição / CLPIoT 1)}
+\end{array}
+```
+
 * **Transição de Estados e Diagnóstico de Falhas:** Quando a chave fim de curso (`FC`) confirma a entrada da peça na rampa, o CLP responsável calcula $M_{k+1} = M_k + A_{T_i}$ e grava o novo vetor na TAG. Caso uma TAG chegue ao leitor com marcação divergente de $P_0$, o CLP bloqueia a operação, publica um alerta de `EXCEPTION` via MQTT e preserva o vetor incorreto na própria TAG para facilitar a investigação da causa raiz.
 
 ---
@@ -132,7 +151,7 @@ Projeto_IIot_PNRD/
 
 * **Documentação Inline:** O funcionamento detalhado das rotinas de *debounce*, gerenciamento de memória dinâmica e máquinas de estados encontra-se comentado diretamente nos arquivos `src/main.cpp` e `src/CLP_IoT.cpp`.
 * **Ajuste do Sensor Ótico `F1`:** Esta versão reflete as adaptações realizadas durante o último teste experimental em bancada. Como o sensor ótico `F1` permanecia acionado para peças de qualquer tamanho devido ao posicionamento físico na estrutura, seu sinal foi mascarado (`0`) na matriz `PartState[6][5]`, garantindo classificação confiável por meio de `F2`, `F3`, sensor indutivo e sensor capacitivo.
-* **Configuração Antes da Gravação:** Antes de compilar e enviar o firmware para cada placa, configure o endereço `mqtt_server` e as credenciais de rede (`ewifi.setWiFi(...)`) em `src/main.cpp`, além de ajustar o índice `Transition_i` (`0`, `1` ou `2`) correspondente a cada CLP secundário.
+* **Configuração Antes da Gravação:** Antes de compilar e enviar o firmware para cada placa, configure o endereço `mqtt_server` e as credenciais de rede (`ewifi.setWiFi(...)`) em `src/main.cpp` para cada CLP, além de ajustar o índice `Transition_i` (`0`, `1` ou `2`) correspondente a cada controlador secundário.
 
 ---
 
