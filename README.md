@@ -42,23 +42,23 @@ Em vez de depender de controle centralizado com *polling* contínuo, a planta é
 * **Marcação Inicial ($P_0$):** Ao inserir uma nova peça na esteira, o `CLPIoT 1` inicializa sua TAG com o vetor:
 
 ```math
-P_0 = egin{bmatrix} 1 & 0 & 0 & 0 & 0 \end{bmatrix}
+P_0 = \begin{bmatrix} 1 & 0 & 0 & 0 & 0 \end{bmatrix}
 ```
 
 * **Matriz de Incidência ($A$):** As transições $T_1 \dots T_4$ representam o encaminhamento da peça para o Cilindro A, Cilindro B, Cilindro C ou Rampa de Rejeição:
 
 ```math
-A = egin{bmatrix}
--1 & 1 & 0 & 0 & 0 \
--1 & 0 & 1 & 0 & 0 \
--1 & 0 & 0 & 1 & 0 \
+A = \begin{bmatrix}
+-1 & 1 & 0 & 0 & 0 \\
+-1 & 0 & 1 & 0 & 0 \\
+-1 & 0 & 0 & 1 & 0 \\
 -1 & 0 & 0 & 0 & 1
 \end{bmatrix}
-egin{array}{l}
-\leftarrow T_1	ext{ (Cilindro A / CLPIoT 2)} \
-\leftarrow T_2	ext{ (Cilindro B / CLPIoT 3)} \
-\leftarrow T_3	ext{ (Cilindro C / CLPIoT 4)} \
-\leftarrow T_4	ext{ (Rejeição / CLPIoT 1)}
+\begin{array}{l}
+\leftarrow T_1\text{ (Cilindro A / CLPIoT 2)} \\
+\leftarrow T_2\text{ (Cilindro B / CLPIoT 3)} \\
+\leftarrow T_3\text{ (Cilindro C / CLPIoT 4)} \\
+\leftarrow T_4\text{ (Rejeição / CLPIoT 1)}
 \end{array}
 ```
 
@@ -72,8 +72,7 @@ O uso do protocolo **MQTT** (broker Eclipse Mosquitto) desacopla a comunicação
 
 | Nó da Rede | Papel | Responsabilidades Principais |
 | :--- | :--- | :--- |
-| **`CLPIoT 1`** (Primário) | Sensoriamento e Rejeição | Formata e inicializa as TAGs NFC ($P_0$), aplica *debounce* nos sensores óticos/indutivo/capacitivo, classifica a peça e executa a transição de rejeição ($T_4 
-ightarrow P_4$). |
+| **`CLPIoT 1`** (Primário) | Sensoriamento e Rejeição | Formata e inicializa as TAGs NFC ($P_0$), aplica *debounce* nos sensores óticos/indutivo/capacitivo, classifica a peça e executa a transição de rejeição ($T_4 \rightarrow P_4$). |
 | **`CLPIoT 2, 3 e 4`** (Secundários) | Atuação nos Magazines | Assinam os tópicos de pedidos (`Ped1`..`Ped3`), enfileiram requisições em memória FIFO, acionam os cilindros pneumáticos ($A, B, C$) e atualizam as TAGs ($P_1 \dots P_3$). |
 | **Aplicativo Android** | IHM Móvel do Operador | Envia pedidos de peças para cada magazine e recebe notificações em tempo real de conclusão ou exceção. |
 | **Node-RED + Mosquitto** | Broker e Supervisório | Hospeda o servidor MQTT e fornece interface gráfica para monitoramento de tópicos e injeção de testes. |
