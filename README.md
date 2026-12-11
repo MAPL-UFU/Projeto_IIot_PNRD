@@ -1,5 +1,5 @@
 # Projeto_IIot_PNRD
-Projeto de IIoT usando Rede de Petri, TAGs RFID, comunicação via MQTT, distribuição do sistema em 4 CLPs baseados em ESP32 e comunicação com um aplicativo Android para controle e monitoramento.
+Projeto de IIoT usando Rede de Petri (PNRD), TAGs RFID, comunicação via MQTT, distribuição do sistema em 4 CLPs baseados em ESP32 e comunicação com um aplicativo Android para controle e monitoramento.
 # Objetivo
 O sistema tem a finalidade de controlar e supervisionar uma bancada eletropneumática de separação de peças, utilizando 3 atuadores pneumáticos controlados por válvulas simples-solenoide e os seguintes sensores:
 * F1, F2 e F3: Sensores óticos que determinam o tamanho da peça;
@@ -20,6 +20,9 @@ O aplicativo é responsável por monitorar o sistema e, principalmente, enviar o
 # Estratégia de Programação
 Em ambos os códigos (primário e secundário), foram utilizadas máquinas de estados finitos para implementar regimes de funcionamento bem definidos.
 Nos CLPs secundários, responsáveis por receber e processar os pedidos, foi utilizada uma estratégia de fila com alocação dinâmica de memória, com ordenação FIFO (first in first out), para armazenar os pedidos do magazine.
+# Dashboard Supervisório
+Para auxiliar no desenvolvimento, simulação e depuração do sistema, foi desenvolvido um dashboard com o Node-RED para monitorar e injetar dados nos tópicos.
+O broker Mosquitto também roda no mesmo servidor.
 # Observações
 * O funcionamento detalhado do sistema pode ser compreendido pelos comentários inclusos no próprio código.
 * A versão contida neste repositório contém alterações realizadas no último teste em bancada que diferem da concepção inicial do projeto, mas foram necessárias devido ás ligações do hardware à bancada experimental. A principal delas é a inutilização do sensor F1 (identifica peças pequenas) porque é acionado para todas as peças.
