@@ -1,0 +1,379 @@
+[
+    {
+        "id": "03c418c84fd17481",
+        "type": "tab",
+        "label": "IIoT Project",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "e8ccbaf1b71420fe",
+        "type": "aedes broker",
+        "z": "03c418c84fd17481",
+        "name": "",
+        "mqtt_port": 1883,
+        "mqtt_ws_bind": "port",
+        "mqtt_ws_port": null,
+        "mqtt_ws_path": "",
+        "cert": "",
+        "key": "",
+        "ca": "",
+        "certname": "",
+        "keyname": "",
+        "caname": "",
+        "persistence_bind": "memory",
+        "dburl": "",
+        "persist_to_file": false,
+        "usetls": false,
+        "x": 110,
+        "y": 40,
+        "wires": [
+            [],
+            []
+        ]
+    },
+    {
+        "id": "401c883c0815b7a0",
+        "type": "mqtt in",
+        "z": "03c418c84fd17481",
+        "name": "",
+        "topic": "RFID1",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "9901772d70e7c5b9",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 70,
+        "y": 100,
+        "wires": [
+            [
+                "5be1f0327fb0036d"
+            ]
+        ]
+    },
+    {
+        "id": "c2fb76488429773b",
+        "type": "mqtt in",
+        "z": "03c418c84fd17481",
+        "name": "",
+        "topic": "RFID2",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "9901772d70e7c5b9",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 70,
+        "y": 160,
+        "wires": [
+            [
+                "5be1f0327fb0036d"
+            ]
+        ]
+    },
+    {
+        "id": "3ffcdb9dd6c1d24a",
+        "type": "mqtt in",
+        "z": "03c418c84fd17481",
+        "name": "",
+        "topic": "RFID3",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "9901772d70e7c5b9",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 70,
+        "y": 220,
+        "wires": [
+            [
+                "5be1f0327fb0036d"
+            ]
+        ]
+    },
+    {
+        "id": "fa568de796272858",
+        "type": "mqtt in",
+        "z": "03c418c84fd17481",
+        "name": "",
+        "topic": "RFID4",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "9901772d70e7c5b9",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 70,
+        "y": 280,
+        "wires": [
+            [
+                "5be1f0327fb0036d"
+            ]
+        ]
+    },
+    {
+        "id": "d739753d4e2f7c70",
+        "type": "mqtt in",
+        "z": "03c418c84fd17481",
+        "name": "",
+        "topic": "PTYPE",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "9901772d70e7c5b9",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 70,
+        "y": 340,
+        "wires": [
+            [
+                "5be1f0327fb0036d"
+            ]
+        ]
+    },
+    {
+        "id": "5be1f0327fb0036d",
+        "type": "debug",
+        "z": "03c418c84fd17481",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 320,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "344c62097e60ae73",
+        "type": "mqtt in",
+        "z": "03c418c84fd17481",
+        "name": "",
+        "topic": "xc243/eventos",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "9901772d70e7c5b9",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 310,
+        "y": 100,
+        "wires": [
+            [
+                "5be1f0327fb0036d"
+            ]
+        ]
+    },
+    {
+        "id": "3c31f90dae69aded",
+        "type": "inject",
+        "z": "03c418c84fd17481",
+        "name": "Part Type (GM)",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "PTYPE",
+        "payload": "GM",
+        "payloadType": "str",
+        "x": 600,
+        "y": 100,
+        "wires": [
+            [
+                "c94ece4a38b135d8"
+            ]
+        ]
+    },
+    {
+        "id": "c94ece4a38b135d8",
+        "type": "mqtt out",
+        "z": "03c418c84fd17481",
+        "name": "",
+        "topic": "PTYPE",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9901772d70e7c5b9",
+        "x": 820,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "8d4736720d077982",
+        "type": "inject",
+        "z": "03c418c84fd17481",
+        "name": "P0",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "RFID1",
+        "payload": "[1,0,0,0,0]",
+        "payloadType": "bin",
+        "x": 570,
+        "y": 200,
+        "wires": [
+            [
+                "cd19cd5e69b633b5"
+            ]
+        ]
+    },
+    {
+        "id": "cd19cd5e69b633b5",
+        "type": "mqtt out",
+        "z": "03c418c84fd17481",
+        "name": "",
+        "topic": "RFID1",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9901772d70e7c5b9",
+        "x": 810,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "a89981bc79f8c493",
+        "type": "inject",
+        "z": "03c418c84fd17481",
+        "name": "Ped1 (GM)",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "Ped1",
+        "payload": "GM",
+        "payloadType": "str",
+        "x": 580,
+        "y": 300,
+        "wires": [
+            [
+                "7919b1a2ba404a39"
+            ]
+        ]
+    },
+    {
+        "id": "7919b1a2ba404a39",
+        "type": "mqtt out",
+        "z": "03c418c84fd17481",
+        "name": "",
+        "topic": "Ped1",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9901772d70e7c5b9",
+        "x": 810,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "c7a588e1e77fb385",
+        "type": "mqtt in",
+        "z": "03c418c84fd17481",
+        "name": "",
+        "topic": "Ped1",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "9901772d70e7c5b9",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 70,
+        "y": 420,
+        "wires": [
+            [
+                "5be1f0327fb0036d"
+            ]
+        ]
+    },
+    {
+        "id": "9901772d70e7c5b9",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "localhost",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "1ab0a7eadc156b7a",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-aedes": "1.2.0"
+        }
+    }
+]
